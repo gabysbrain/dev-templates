@@ -8,11 +8,20 @@ To initialize (where `${ENV}` is listed in the table below):
 nix flake init --template "https://flakehub.com/f/the-nix-way/dev-templates/*#${ENV}"
 ```
 
+You can also use the shorter GitHub form:
+
+```shell
+nix flake init -t github:the-nix-way/dev-templates#${ENV}
+```
+
 Here's an example (for the [`rust`](./rust) template):
 
 ```shell
 # Initialize in the current project
 nix flake init --template "https://flakehub.com/f/the-nix-way/dev-templates/*#rust"
+
+# or with the short GitHub form
+nix flake init -t github:the-nix-way/dev-templates#rust
 
 # Create a new project
 nix flake new --template "https://flakehub.com/f/the-nix-way/dev-templates/*#rust" ${NEW_PROJECT_DIRECTORY}
@@ -27,48 +36,52 @@ Once your preferred template has been initialized, you can use the provided shel
 
 ## Available templates
 
-| Language/framework/tool          | Template                              |
-| :------------------------------- | :------------------------------------ |
-| [Bun]                            | [`bun`](./bun/)                       |
-| [C] / [C++]                      | [`c-cpp`](./c-cpp/)                   |
-| [Clojure]                        | [`clojure`](./clojure/)               |
-| [Cue]                            | [`cue`](./cue/)                       |
-| [Dhall]                          | [`dhall`](./dhall/)                   |
-| [Elixir]                         | [`elixir`](./elixir/)                 |
-| [Elm]                            | [`elm`](./elm/)                       |
-| Empty (change at will)           | [`empty`](./empty)                    |
-| [Gleam]                          | [`gleam`](./gleam/)                   |
-| [Go]                             | [`go`](./go/)                         |
-| [Hashicorp] tools                | [`hashi`](./hashi/)                   |
-| [Haskell]                        | [`haskell`](./haskell/)               |
-| [Haxe]                           | [`haxe`](./haxe/)                     |
-| [Java]                           | [`java`](./java/)                     |
-| [Jupyter]                        | [`jupyter`](./jupyter/)               |
-| [Kotlin]                         | [`kotlin`](./kotlin/)                 |
-| [LaTeX]                          | [`latex`](./latex/)                   |
-| [Nickel]                         | [`nickel`](./nickel/)                 |
-| [Nim]                            | [`nim`](./nim/)                       |
-| [Nix]                            | [`nix`](./nix/)                       |
-| [Node.js][node]                  | [`node`](./node/)                     |
-| [OCaml]                          | [`ocaml`](./ocaml/)                   |
-| [Odin]                           | [`odin`](./odin/)                     |
-| [Open Policy Agent][opa]         | [`opa`](./opa)                        |
-| [PHP]                            | [`php`](./php/)                       |
-| [PlatformIO]                     | [`platformio`](./platformio/)         |
-| [Protobuf]                       | [`protobuf`](./protobuf/)             |
-| [Pulumi]                         | [`pulumi`](./pulumi/)                 |
-| [Purescript]                     | [`purescript`](./purescript/)         |
-| [Python]                         | [`python`](./python/)                 |
-| [R]                              | [`r`](./r/)                           |
-| [Ruby]                           | [`ruby`](./ruby/)                     |
-| [Rust]                           | [`rust`](./rust/)                     |
-| [Scala]                          | [`scala`](./scala/)                   |
-| Shell                            | [`shell`](./shell/)                   |
-| [SWI-prolog]                     | [`swi-prolog`](./swi-prolog/)         |
-| [Swift]                          | [`swift`](./swift)                    |
-| [Typst]                          | [`typst`](./typst/)                   |
-| [Vlang]                          | [`vlang`](./vlang/)                   |
-| [Zig]                            | [`zig`](./zig/)                       |
+| Language/framework/tool  | Template                      |
+| :----------------------- | :---------------------------- |
+| [Bun]                    | [`bun`](./bun/)               |
+| [C] / [C++]              | [`c-cpp`](./c-cpp/)           |
+| [Clojure]                | [`clojure`](./clojure/)       |
+| [C#][csharp]             | [`csharp`](./csharp/)         |
+| [Cue]                    | [`cue`](./cue/)               |
+| [Deno]                   | [`deno`](./deno)              |
+| [Dhall]                  | [`dhall`](./dhall/)           |
+| [Elixir]                 | [`elixir`](./elixir/)         |
+| [Elm]                    | [`elm`](./elm/)               |
+| Empty (change at will)   | [`empty`](./empty)            |
+| [Gleam]                  | [`gleam`](./gleam/)           |
+| [Go]                     | [`go`](./go/)                 |
+| [Hashicorp] tools        | [`hashi`](./hashi/)           |
+| [Haskell]                | [`haskell`](./haskell/)       |
+| [Haxe]                   | [`haxe`](./haxe/)             |
+| [Java]                   | [`java`](./java/)             |
+| [Jupyter]                | [`jupyter`](./jupyter/)       |
+| [Kotlin]                 | [`kotlin`](./kotlin/)         |
+| [LaTeX]                  | [`latex`](./latex/)           |
+| [Nickel]                 | [`nickel`](./nickel/)         |
+| [Nim]                    | [`nim`](./nim/)               |
+| [Nix]                    | [`nix`](./nix/)               |
+| [Node.js][node]          | [`node`](./node/)             |
+| [OCaml]                  | [`ocaml`](./ocaml/)           |
+| [Odin]                   | [`odin`](./odin/)             |
+| [Open Policy Agent][opa] | [`opa`](./opa)                |
+| [PHP]                    | [`php`](./php/)               |
+| [PlatformIO]             | [`platformio`](./platformio/) |
+| [Presenterm]             | [`presenterm`](./presenterm/) |
+| [PowerShell]             | [`powershell`](./powershell/) |
+| [Protobuf]               | [`protobuf`](./protobuf/)     |
+| [Pulumi]                 | [`pulumi`](./pulumi/)         |
+| [Purescript]             | [`purescript`](./purescript/) |
+| [Python]                 | [`python`](./python/)         |
+| [R]                      | [`r`](./r/)                   |
+| [Ruby]                   | [`ruby`](./ruby/)             |
+| [Rust]                   | [`rust`](./rust/)             |
+| [Scala]                  | [`scala`](./scala/)           |
+| Shell                    | [`shell`](./shell/)           |
+| [SWI-prolog]             | [`swi-prolog`](./swi-prolog/) |
+| [Swift]                  | [`swift`](./swift)            |
+| [Typst]                  | [`typst`](./typst/)           |
+| [Vlang]                  | [`vlang`](./vlang/)           |
+| [Zig]                    | [`zig`](./zig/)               |
 
 ## Template contents
 
@@ -97,6 +110,13 @@ The sections below list what each template includes. In all cases, you're free t
 - [Clojure]
 - [Boot]
 - [Leiningen]
+
+### [`csharp`](./csharp/)
+
+- [dotnet]
+- [omnisharp-roslyn]
+- [Mono]
+- [msbuild]
 
 ### [`cue`](./cue/)
 
@@ -239,6 +259,17 @@ A dev template that's fully customizable.
 
 - [PlatformIO]
 
+### [`Presenterm`](./presenterm/)
+
+- [Presenterm]
+- [Mermaid-cli]
+- [Typst]
+- [pandoc]
+### [`powershell`](./powershell/)
+
+- [Powershell]
+- [Powershell Editor Services][powershell-editor-services]
+
 ### [`protobuf`](./protobuf/)
 
 - The [Buf CLI][buf]
@@ -258,8 +289,6 @@ A dev template that's fully customizable.
 
 - [Purescript] (purs)
 - [Spago]
-- [purescript-language-server]
-- [purs-tidy]
 
 ### [`python`](./python/)
 
@@ -279,11 +308,9 @@ A dev template that's fully customizable.
 ### [`rust`](./rust/)
 
 - [Rust], including [cargo], [Clippy], and the other standard tools. The Rust version is determined as follows, in order:
-
   - From the `rust-toolchain.toml` file if present
   - From the `rust-toolchain` file if present
   - Version 1.78.0 if neither is present
-
 - [rust-analyzer]
 - [cargo-edit]
 - [cargo-deny]
@@ -328,7 +355,6 @@ A dev template that's fully customizable.
 [cabal]: https://haskell.org/cabal
 [cachix]: https://cachix.org
 [cargo]: https://doc.rust-lang.org/cargo
-[cargo-audit]: https://crates.io/crates/cargo-audit
 [cargo-deny]: https://crates.io/crates/cargo-deny
 [cargo-edit]: https://crates.io/crates/cargo-edit
 [clang-tools]: https://clang.llvm.org
@@ -340,8 +366,10 @@ A dev template that's fully customizable.
 [conan]: https://conan.io
 [conftest]: https://conftest.dev
 [cppcheck]: http://cppcheck.sourceforge.net
+[csharp]: https://dotnet.microsoft.com/en-us/languages/csharp
 [cue]: https://cuelang.org
 [damon]: https://github.com/hashicorp/damon
+[deno]: https://deno.com
 [dhall]: https://dhall-lang.org
 [dhall-bash]: https://github.com/dhall-lang/dhall-haskell/tree/master/dhall-bash
 [dhall-docs]: https://github.com/dhall-lang/dhall-haskell/tree/master/dhall-docs
@@ -386,16 +414,14 @@ A dev template that's fully customizable.
 [lldb]: https://lldb.llvm.org
 [lorri]: https://github.com/target/lorri
 [maven]: https://maven.apache.org
+[mermaid-cli]: https://github.com/mermaid-js/mermaid-cli
 [mix]: https://elixir-lang.org/getting-started/mix-otp/introduction-to-mix.html
-[mono]: https://mono-project.com
-[msbuild]: https://github.com/dotnet/msbuild
 [nickel]: https://nickel-lang.org
 [nim]: https://nim-lang.org
 [nimble]: https://github.com/nim-lang/nimble
 [niv]: https://github.com/nmattia/niv
 [nix]: https://nixos.org
 [nixfmt]: https://github.com/serokell/nixfmt
-[nixpkgs]: https://github.com/NixOS/nixpkgs
 [nix-direnv]: https://github.com/nix-community/nix-direnv
 [node]: https://nodejs.org
 [node2nix]: https://github.com/svanderburg/node2nix
@@ -407,24 +433,21 @@ A dev template that's fully customizable.
 [ocamlformat]: https://github.com/ocaml-ppx/ocamlformat
 [odoc]: https://github.com/ocaml/odoc
 [odin]: https://github.com/odin-lang/Odin
-[omnisharp-roslyn]: https://github.com/OmniSharp/omnisharp-roslyn
 [opa]: https://openpolicyagent.org
 [pandoc]: https://pandoc.org
 [packer]: https://packer.io
 [pip]: https://pypi.org/project/pip
-[phoenix]: https://phoenixframework.org
 [php]: https://php.net
 [platformio]: https://platformio.org
+[powershell]: https://github.com/PowerShell/PowerShell
+[powershell-editor-services]: https://github.com/PowerShell/PowerShellEditorServices
 [python]: https://python.org
 [pnpm]: https://pnpm.io
+[presenterm]: https://github.com/mfontanini/presenterm
 [protobuf]: https://developers.google.com/protocol-buffers
 [pulumi]: https://pulumi.com
 [purescript]: https://github.com/purescript/purescript
-[purescript-language-server]: https://github.com/nwolverson/purescript-language-server
-[purs-tidy]: https://github.com/natefaubion/purescript-tidy
-[python]: https://python.org
 [r]: https://r-project.org
-[release]: https://github.com/NixOS/nixpkgs/releases/tag/22.11
 [rmarkdown]: https://rmarkdown.rstudio.com
 [ruby]: https://ruby-lang.org
 [rust]: https://rust-lang.org

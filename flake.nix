@@ -6,15 +6,16 @@
   outputs =
     { self, ... }@inputs:
     let
+      inherit (inputs.nixpkgs) lib;
+
       supportedSystems = [
         "x86_64-linux"
         "aarch64-linux"
-        "x86_64-darwin"
         "aarch64-darwin"
       ];
       forEachSupportedSystem =
         f:
-        inputs.nixpkgs.lib.genAttrs supportedSystems (
+        lib.genAttrs supportedSystems (
           system:
           f {
             inherit system;
@@ -50,29 +51,29 @@
                 };
             in
             pkgs.mkShellNoCC {
-              packages =
-                with pkgs;
-                [
-                  (script "build" [ ] ''
-                    ${getSystem}
+              packages = with pkgs; [
+                (script "build" [ ] ''
+                  ${getSystem}
 
-                    ${forEachDir ''
-                      echo "building ''${dir}"
-                      nix build ".#devShells.''${SYSTEM}.default"
-                    ''}
-                  '')
-                  (script "check" [ nixfmt ] (forEachDir ''
-                    echo "checking ''${dir}"
-                    nix flake check --all-systems --no-build
-                  ''))
-                  (script "format" [ nixfmt ] ''
-                    git ls-files '*.nix' | xargs nix fmt
-                  '')
-                  (script "check-formatting" [ nixfmt ] ''
-                    git ls-files '*.nix' | xargs nixfmt --check
-                  '')
-                ]
-                ++ [ self.formatter.${system} ];
+                  ${forEachDir ''
+                    echo "building ''${dir}"
+                    nix build ".#devShells.''${SYSTEM}.default"
+                  ''}
+                '')
+                (script "check" [ nixfmt ] (forEachDir ''
+                  echo "checking ''${dir}"
+                  nix flake check --all-systems --no-build
+                  nix develop --command which nixfmt
+                ''))
+                (script "format" [ nixfmt ] ''
+                  git ls-files '*.nix' | xargs nix fmt
+                '')
+                (script "check-formatting" [ nixfmt ] ''
+                  git ls-files '*.nix' | xargs nixfmt --check
+                '')
+
+                self.formatter.${system}
+              ];
             };
         }
       );
@@ -80,9 +81,10 @@
       formatter = forEachSupportedSystem ({ pkgs, ... }: pkgs.nixfmt);
 
       packages = forEachSupportedSystem (
-        { pkgs, ... }:
-        rec {
-          default = dvt;
+        { pkgs, system }:
+        {
+          default = self.packages.${system}.dvt;
+
           dvt = pkgs.writeShellApplication {
             name = "dvt";
             bashOptions = [
@@ -111,8 +113,8 @@
     //
 
       {
-        templates = rec {
-          default = empty;
+        templates = {
+          default = self.templates.empty;
 
           bun = {
             path = ./bun;
@@ -127,6 +129,11 @@
           clojure = {
             path = ./clojure;
             description = "Clojure development environment";
+          };
+
+          csharp = {
+            path = ./csharp;
+            description = "C# development environment";
           };
 
           cue = {
@@ -244,6 +251,16 @@
             description = "PlatformIO development environment";
           };
 
+          presenterm = {
+            path = ./presenterm;
+            description = "Presenterm development environment";
+          };
+
+          powershell = {
+            path = ./powershell;
+            description = "PowerShell development environment";
+          };
+
           protobuf = {
             path = ./protobuf;
             description = "Protobuf development environment";
@@ -315,8 +332,8 @@
           };
 
           # Aliases
-          c = c-cpp;
-          cpp = c-cpp;
+          c = self.templates.c-cpp;
+          cpp = self.templates.c-cpp;
         };
       };
 }
